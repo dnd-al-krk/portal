@@ -294,3 +294,8 @@ class GameSessionPlayerSignUp(models.Model):
     created = models.DateTimeField(_("Created"), auto_now_add=True)
     character = models.ForeignKey("profiles.PlayerCharacter", null=True, blank=True, on_delete=models.SET_NULL)
     reported = models.BooleanField(_("Reported"), default=None, null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["game", "player"], name="unique_game_player_signup"),
+        ]

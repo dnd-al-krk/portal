@@ -55,7 +55,8 @@ def test_minimum_players_not_available_email_sent(
 ):
     # given
     game = game_session_factory(dm=profile_factory(), adventure=adventure_factory())
-    game_session_player_sign_up_factory.create_batch(2, game=game, player=profile_factory())
+    for player in profile_factory.create_batch(2):
+        game_session_player_sign_up_factory(game=game, player=player)
     mocker.patch("games.models.send_email")
     mocker.patch("games.models.send_discord_game_notification")
 
@@ -72,7 +73,8 @@ def test_minimum_players_number_is_there_no_email(
 ):
     # given
     game = game_session_factory(dm=profile_factory())
-    game_session_player_sign_up_factory.create_batch(3, game=game, player=profile_factory())
+    for player in profile_factory.create_batch(3):
+        game_session_player_sign_up_factory(game=game, player=player)
     mocker.patch("games.models.send_email")
 
     # when
@@ -188,7 +190,8 @@ def test_cancel_sends_email(
 ):
     dm = profile_factory()
     game = game_session_factory(dm=dm, adventure=adventure_factory())
-    game_session_player_sign_up_factory.create_batch(2, game=game, player=profile_factory())
+    for player in profile_factory.create_batch(2):
+        game_session_player_sign_up_factory(game=game, player=player)
     mocker.patch("games.models.send_email")
 
     game.cancel()
